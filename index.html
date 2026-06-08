@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>আমার পোর্টফোলিও</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --card: #161616;
+      --border: #2a2a2a;
+      --accent: #c8f04a;
+      --accent2: #f0c84a;
+      --text: #e8e8e8;
+      --muted: #888;
+      --white: #fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(200,240,74,0.06) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(240,200,74,0.04) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.3;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+      padding: 0.3rem 1rem; border-radius: 2px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--white);
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-name span { color: var(--accent); }
+    .hero-subtitle {
+      font-size: 1.1rem; color: var(--muted);
+      margin: 1.5rem 0 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-desc {
+      font-size: 1rem; color: #aaa; max-width: 520px;
+      line-height: 1.8;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .btn {
+      display: inline-block; padding: 0.85rem 2rem;
+      border-radius: 3px; font-size: 0.85rem;
+      letter-spacing: 1px; text-transform: uppercase;
+      text-decoration: none; font-family: 'DM Sans', sans-serif;
+      font-weight: 500; cursor: pointer; transition: all 0.3s;
+    }
+    .btn-primary { background: var(--accent); color: #0d0d0d; border: none; }
+    .btn-primary:hover { background: #d9ff55; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* SECTIONS */
+    section { padding: 6rem 4rem; border-top: 1px solid var(--border); }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--white); margin-bottom: 3rem;
+    }
+
+    /* ABOUT */
+    #about .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .about-text p { color: #aaa; line-height: 1.9; margin-bottom: 1rem; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 1.5rem; border-radius: 4px;
+      transition: border-color 0.3s;
+    }
+    .stat-card:hover { border-color: var(--accent); }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; color: var(--accent); font-weight: 700;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+
+    /* EDUCATION */
+    #education .edu-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .edu-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 4px; padding: 2rem 2rem 2rem 2.5rem;
+      border-left: 3px solid var(--accent);
+      transition: transform 0.3s, border-color 0.3s;
+      position: relative;
+    }
+    .edu-card:hover { transform: translateX(6px); }
+    .edu-year {
+      font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent2); margin-bottom: 0.4rem;
+    }
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; color: var(--white); margin-bottom: 0.3rem;
+    }
+    .edu-inst { color: var(--muted); font-size: 0.9rem; }
+
+    /* SKILLS */
+    #skills .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;
+    }
+    .skill-group {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 4px; padding: 1.5rem;
+      transition: border-color 0.3s;
+    }
+    .skill-group:hover { border-color: var(--accent); }
+    .skill-group-title {
+      font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      background: rgba(200,240,74,0.07);
+      border: 1px solid rgba(200,240,74,0.2);
+      color: #ccc; font-size: 0.8rem;
+      padding: 0.3rem 0.8rem; border-radius: 2px;
+    }
+
+    /* PROJECTS */
+    #projects .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 4px; padding: 2rem;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: #333; }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; color: rgba(200,240,74,0.1);
+      font-weight: 900; line-height: 1; margin-bottom: 1rem;
+    }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--white); margin-bottom: 0.8rem;
+    }
+    .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+    .project-tag {
+      background: rgba(255,255,255,0.05); color: var(--muted);
+      font-size: 0.75rem; padding: 0.2rem 0.6rem;
+      border-radius: 2px; border: 1px solid var(--border);
+    }
+
+    /* CONTACT */
+    #contact { background: var(--card); }
+    .contact-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+    .contact-info { }
+    .contact-info p { color: #aaa; line-height: 1.8; margin-bottom: 2rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 3px; transition: border-color 0.3s;
+      text-decoration: none;
+    }
+    .contact-item:hover { border-color: var(--accent); }
+    .contact-icon { font-size: 1.2rem; }
+    .contact-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .contact-value { font-size: 0.9rem; color: var(--text); margin-top: 0.1rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .form-input, .form-textarea {
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); padding: 0.8rem 1rem;
+      border-radius: 3px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-btn {
+      background: var(--accent); color: #0d0d0d;
+      border: none; padding: 0.9rem;
+      border-radius: 3px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      cursor: pointer; transition: background 0.3s;
+    }
+    .form-btn:hover { background: #d9ff55; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: 0.8rem;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero, section { padding: 5rem 1.5rem 3rem; }
+      #about .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">YOUR NAME</div>
+  <ul class="nav-links">
+    <li><a href="#about">পরিচিতি</a></li>
+    <li><a href="#education">শিক্ষা</a></li>
+    <li><a href="#skills">দক্ষতা</a></li>
+    <li><a href="#projects">প্রজেক্ট</a></li>
+    <li><a href="#contact">যোগাযোগ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">পোর্টফোলিও ২০২৫</div>
+    <h1 class="hero-name">আপনার <span>নাম</span><br/>এখানে লিখুন</h1>
+    <p class="hero-subtitle">আপনার পেশা / পদবি এখানে লিখুন</p>
+    <p class="hero-desc">
+      এখানে আপনার সম্পর্কে সংক্ষিপ্ত বিবরণ লিখুন। আপনি কী করেন, কোথায় আছেন, এবং কী নিয়ে উৎসাহী সেটা এখানে তুলে ধরুন।
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">যোগাযোগ করুন</a>
+      <a href="#projects" class="btn btn-outline">প্রজেক্ট দেখুন</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">আমার সম্পর্কে</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        এখানে আপনার পরিচিতি বিস্তারিত লিখুন। আপনার ব্যাকগ্রাউন্ড, আগ্রহ এবং লক্ষ্য সম্পর্কে জানান।
+      </p>
+      <p>
+        আপনার কাজের ধরন, কাজের প্রতি আপনার দৃষ্টিভঙ্গি এবং ভবিষ্যৎ পরিকল্পনা সম্পর্কে কিছু লিখুন।
+      </p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <div class="stat-num">৩+</div>
+        <div class="stat-label">বছরের অভিজ্ঞতা</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">১৫+</div>
+        <div class="stat-label">সম্পন্ন প্রজেক্ট</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">১০+</div>
+        <div class="stat-label">সন্তুষ্ট ক্লায়েন্ট</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">৫+</div>
+        <div class="stat-label">দক্ষতার ক্ষেত্র</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2 class="section-title">শিক্ষাগত যোগ্যতা</h2>
+  <div class="edu-list">
+    <div class="edu-card reveal">
+      <div class="edu-year">২০২০ — ২০২৪</div>
+      <div class="edu-degree">স্নাতক (BSc/BA/BBA) — আপনার বিভাগ</div>
+      <div class="edu-inst">আপনার বিশ্ববিদ্যালয়ের নাম, ঢাকা</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">২০১৮ — ২০২০</div>
+      <div class="edu-degree">HSC — বিজ্ঞান / মানবিক / বাণিজ্য</div>
+      <div class="edu-inst">আপনার কলেজের নাম</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">২০১৬ — ২০১৮</div>
+      <div class="edu-degree">SSC — আপনার বিভাগ</div>
+      <div class="edu-inst">আপনার স্কুলের নাম</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <h2 class="section-title">দক্ষতা</h2>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">প্রযুক্তিগত দক্ষতা</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Microsoft Word</span>
+        <span class="skill-tag">Excel</span>
+        <span class="skill-tag">PowerPoint</span>
+        <span class="skill-tag">Google Docs</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">ভাষাগত দক্ষতা</div>
+      <div class="skill-tags">
+        <span class="skill-tag">বাংলা (মাতৃভাষা)</span>
+        <span class="skill-tag">ইংরেজি (মাধ্যমিক)</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">পেশাদার দক্ষতা</div>
+      <div class="skill-tags">
+        <span class="skill-tag">টিমওয়ার্ক</span>
+        <span class="skill-tag">সমস্যা সমাধান</span>
+        <span class="skill-tag">যোগাযোগ</span>
+        <span class="skill-tag">নেতৃত্ব</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">অন্যান্য দক্ষতা</div>
+      <div class="skill-tags">
+        <span class="skill-tag">আপনার দক্ষতা ১</span>
+        <span class="skill-tag">আপনার দক্ষতা ২</span>
+        <span class="skill-tag">আপনার দক্ষতা ৩</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <h2 class="section-title">প্রজেক্টসমূহ</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-title">প্রজেক্টের নাম ১</div>
+      <p class="project-desc">এই প্রজেক্টটি সম্পর্কে সংক্ষিপ্ত বিবরণ দিন। কী কাজ করেছেন, কীভাবে করেছেন সেটা লিখুন।</p>
+      <div class="project-tags">
+        <span class="project-tag">টুল ১</span>
+        <span class="project-tag">টুল ২</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <div class="project-title">প্রজেক্টের নাম ২</div>
+      <p class="project-desc">এই প্রজেক্টটি সম্পর্কে সংক্ষিপ্ত বিবরণ দিন। কী কাজ করেছেন, কীভাবে করেছেন সেটা লিখুন।</p>
+      <div class="project-tags">
+        <span class="project-tag">টুল ১</span>
+        <span class="project-tag">টুল ২</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">03</div>
+      <div class="project-title">প্রজেক্টের নাম ৩</div>
+      <p class="project-desc">এই প্রজেক্টটি সম্পর্কে সংক্ষিপ্ত বিবরণ দিন। কী কাজ করেছেন, কীভাবে করেছেন সেটা লিখুন।</p>
+      <div class="project-tags">
+        <span class="project-tag">টুল ১</span>
+        <span class="project-tag">টুল ২</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">যোগাযোগ করুন</h2>
+  <div class="contact-wrapper">
+    <div class="contact-info reveal">
+      <p>আমার সাথে যোগাযোগ করতে চাইলে নিচের তথ্য ব্যবহার করুন অথবা ফর্মটি পূরণ করুন।</p>
+      <div class="contact-items">
+        <a href="mailto:your@email.com" class="contact-item">
+          <span class="contact-icon">✉️</span>
+          <div>
+            <div class="contact-label">ইমেইল</div>
+            <div class="contact-value">your@email.com</div>
+          </div>
+        </a>
+        <a href="tel:+8801XXXXXXXXX" class="contact-item">
+          <span class="contact-icon">📞</span>
+          <div>
+            <div class="contact-label">ফোন</div>
+            <div class="contact-value">+880 1X-XXXX-XXXX</div>
+          </div>
+        </a>
+        <a href="#" class="contact-item">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div class="contact-label">অবস্থান</div>
+            <div class="contact-value">ঢাকা, বাংলাদেশ</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-item">
+          <span class="contact-icon">💼</span>
+          <div>
+            <div class="contact-label">লিংকডইন</div>
+            <div class="contact-value">linkedin.com/in/yourprofile</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label class="form-label">নাম</label>
+        <input type="text" class="form-input" placeholder="আপনার নাম"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ইমেইল</label>
+        <input type="email" class="form-input" placeholder="আপনার ইমেইল"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">বার্তা</label>
+        <textarea class="form-textarea" placeholder="আপনার বার্তা লিখুন..."></textarea>
+      </div>
+      <button class="form-btn">বার্তা পাঠান →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© ২০২৫ আপনার নাম। সকল অধিকার সংরক্ষিত।</span>
+  <span>বাংলাদেশ 🇧🇩</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
